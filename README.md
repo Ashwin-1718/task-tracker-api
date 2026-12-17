@@ -11,7 +11,9 @@ Task management application by Ashwin Yadav
 - Render deployment
 
 ## Run Locally
+
 pip install -r requirements.txt
+
 uvicorn app:app --reload
 
 ## Live API
