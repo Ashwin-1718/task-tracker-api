@@ -54,3 +54,7 @@ def get_tasks(status: Optional[Literal[
     if status:
         return [t for t in tasks if t.status == status]
     return tasks
+
+@app.get("/")
+def home():
+    return {"message": "Task Tracker API is running"}
