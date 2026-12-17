@@ -46,3 +46,11 @@ def update_status(task_id: int, data: TaskStatus):
             return t
 
     raise HTTPException(404, "Task not found")
+
+@app.get("/task")
+def get_tasks(status: Optional[Literal[
+    "pending", "in_progress", "completed"
+]] = None):
+    if status:
+        return [t for t in tasks if t.status == status]
+    return tasks
